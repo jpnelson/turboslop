@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>turboslop</title>
-<meta name="release" content="{&quot;v&quot;: &quot;0.13.52&quot;, &quot;n&quot;: 90, &quot;at&quot;: 1798595671}">
+<meta name="release" content="{&quot;v&quot;: &quot;0.13.53&quot;, &quot;n&quot;: 91, &quot;at&quot;: 1798604073}">
 <meta name="description" content="turboslop, a fast first person shooter that plays in the browser. Short rounds in tiny arenas against a bot, with a new map and gun every round. Needs a keyboard and mouse.">
 <style>
 html,body{margin:0;height:100%;background:#171614;color:#e4dfd2;overflow:hidden;font:600 18px/1.4 system-ui,sans-serif}
@@ -18,23 +18,34 @@ html,body{margin:0;height:100%;background:#171614;color:#e4dfd2;overflow:hidden;
 #note{position:fixed;left:12px;top:6px;font:500 13px/1.4 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}
 #early{position:fixed;z-index:1;right:10px;bottom:8px;font:500 13px/1.4 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 #early a{color:inherit}
-#apps{position:fixed;z-index:1;right:24px;top:20px;display:flex;align-items:center;gap:12px;padding:12px 20px 13px;border-radius:7px;text-decoration:none;text-align:left;text-transform:uppercase;font:700 21px/1.05 "Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.03em;color:#f4efe2;text-shadow:0 -1px 0 #0009;background:linear-gradient(#e8702c,#c9541a);border:1px solid #7d3410;box-shadow:inset 0 1px 0 #ffb68a,inset 0 -2px 0 #8f3c12,0 0 0 4px #1d1b19,0 0 0 5px #4a4640,0 8px 16px 3px #000a}
+#app{position:fixed;z-index:1;inset:20px 24px auto auto;margin:0;padding:6px;border:0;background:none;overflow:visible;font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;color:#f4efe2}
+#apps{display:flex;width:max-content;margin-left:auto;align-items:center;gap:12px;padding:12px 20px 13px;border-radius:7px;text-decoration:none;text-align:left;text-transform:uppercase;font-size:21px;line-height:1.05;font-weight:700;letter-spacing:.03em;color:#f4efe2;text-shadow:0 -1px 0 #0009;background:linear-gradient(#e8702c,#c9541a);border:1px solid #7d3410;box-shadow:inset 0 1px 0 #ffb68a,inset 0 -2px 0 #8f3c12,0 0 0 4px #1d1b19,0 0 0 5px #4a4640,0 8px 16px 3px #000a}
 #apps:hover,#apps:focus-visible{background:linear-gradient(#f58443,#d9611f)}
-#apps:focus-visible{outline:3px solid #f4efe2;outline-offset:6px}
+#apps:focus-visible,#steps a:focus-visible,#steps button:focus-visible{outline:3px solid #f4efe2;outline-offset:6px}
 #apps:active{transform:translateY(2px)}
 #apps small{display:block;margin-top:4px;font-size:14px;font-weight:600;letter-spacing:.04em}
-#apps[hidden],.off{display:none!important}
+#steps{box-sizing:border-box;width:min(400px,calc(100vw - 28px));max-height:calc(100vh - 130px);overflow:auto;margin:18px 0 0 auto;padding:18px 20px;border-radius:8px;background:linear-gradient(#3b3936,#292725);border:1px solid #0c0c0b;box-shadow:inset 0 1px 0 #77716680,0 12px 28px #000b;font:500 16px/1.45 system-ui,sans-serif}
+#steps b{display:block;margin-bottom:8px;font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+#steps ol{margin:0 0 14px;padding-left:1.3em}#steps li{margin-bottom:6px}
+#steps div{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#steps a{color:#ffa06a}
+#steps button{font:700 18px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#f4efe2;background:#4a4641;border:1px solid #171614;border-radius:6px;padding:12px 18px;cursor:pointer}
+#steps button:hover{background:#5b564f}
+@media (max-width:1280px),(max-height:720px){#app{inset:8px 8px auto auto}#apps{gap:8px;padding:7px 11px 8px;font-size:15px}#apps svg{width:15px;height:17px}#apps small{display:none}#early{font-size:11px;bottom:4px;right:6px}}
+@media (max-width:900px),(max-height:520px){#app{inset:2px 2px auto auto}#apps{padding:5px 8px 6px;font-size:12px;box-shadow:0 0 0 2px #1d1b19}#steps{margin-top:10px;max-height:calc(100vh - 60px);padding:12px 14px;font-size:14px}#early{font-size:9px}}
+#app[hidden],#steps[hidden],.off{display:none!important}
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-<script>TC_SIZES={"engine.bin": 9519862, "game.bin": 52445269};TC_BUILD='d0094ca9';TC_ARTIFACT=false;TC_KIT=["city-2f64f836", "charms-1751abed", "fine_blued_c-48b0f9cc", "optic_dot-4890d580", "bare-572f12dd", "bare_c-85bee0f6", "bare_m-c50baf0e", "bare_n-552121f6", "sleeve_long-722a3b49", "lobby-332cc107", "body_fall_1-2616ade0", "life_vent_loop-060e0777"];TC_PACKS="https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/turboslop/packs/"</script>
+<script>TC_SIZES={"engine.bin": 9519862, "game.bin": 52561423};TC_BUILD='2cd07267';TC_ARTIFACT=false;TC_KIT=["city-2f64f836", "charms-1751abed", "fine_blued_c-48b0f9cc", "optic_dot-4890d580", "bare-572f12dd", "bare_c-85bee0f6", "bare_m-c50baf0e", "bare_n-552121f6", "sleeve_long-722a3b49", "lobby-332cc107", "body_fall_1-2616ade0", "life_vent_loop-060e0777"];TC_PACKS="https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/chadtat-maps-1/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-4/ https://jpnelson.github.io/chadtat-maps-2/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/turboslop/packs/ https://jpnelson.github.io/chadtat-maps-3/ https://jpnelson.github.io/turboslop/packs/"</script>
 </head>
 <body>
 <canvas id="canvas" tabindex="0">This browser can't show the game.</canvas>
 <div id="note"></div>
 <div id="early">Early version, expect rough edges. <a href="credits.html" target="_blank" rel="noopener">Credits</a></div>
-<a id="apps" href="download/" target="_blank" rel="noopener" hidden><svg width="24" height="26" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M12 1v15M5 10l7 7 7-7M2 24h20"/></svg><span>Download the app<small>Free for Windows and Mac</small></span></a>
+<div id="app" hidden><a id="apps" href="download/" target="_blank" rel="noopener"><svg width="24" height="26" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M12 1v15M5 10l7 7 7-7M2 24h20"/></svg><span><span id="which">Download the app</span><small>Free, and it looks better</small></span></a>
+<div id="steps" role="status" hidden><b></b><ol></ol><div><a href="download/" target="_blank" rel="noopener">All downloads</a><button type="button">Close</button></div></div></div>
 <div id="load"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 328" id="name" role="img"><title>turboslop</title><path fill="#e4dfd2" d="M0 0L100 0L100 27.5L66.25 27.5L66.25 100L33.75 100L33.75 27.5L0 27.5ZM114 0L145 0L145 62.7C145 69.52 149.18 73.7 156 73.7L172 73.7C178.82 73.7 183 69.52 183 62.7L183 0L214 0L214 66.2C214 87.9 200.7 101.2 179 101.2L149 101.2C127.3 101.2 114 87.9 114 66.2ZM228 0L293 0C312.84 0 325 12.16 325 32L325 34C325 50.51 316.58 61.7 302.33 64.99L329 100L292.5 100L271.05 66L259 66L259 100L228 100ZM259 25L259 42L285.5 42C290.77 42 294 38.77 294 33.5C294 28.23 290.77 25 285.5 25ZM0 114L68 114C84.74 114 95 124.26 95 141L95 144C95 151.49 92.86 157.64 88.96 162.07C95.7 166.4 99.5 174 99.5 184L99.5 185C99.5 202.98 88.48 214 70.5 214L0 214ZM31 175L31 189.5L60.75 189.5C65.25 189.5 68 186.74 68 182.25C68 177.76 65.25 175 60.75 175ZM31 137.5L31 152L56.75 152C61.24 152 64 149.24 64 144.75C64 140.26 61.24 137.5 56.75 137.5ZM260 112.8L307 112.8C320.02 112.8 328 120.78 328 133.8L328 138.5L265.5 138.5C261.47 138.5 259 140.97 259 145C259 149.03 261.47 151.5 265.5 151.5L328 151.5L328 181.2C328 202.28 315.08 215.2 294 215.2L249 215.2C235.98 215.2 228 207.22 228 194.2L228 189.5L290.5 189.5C294.53 189.5 297 187.03 297 183C297 178.97 294.53 176.5 290.5 176.5L228 176.5L228 144.8C228 124.96 240.16 112.8 260 112.8ZM0 228L31 228L31 300.5L96 300.5L96 328L0 328ZM153 226.8L175 226.8C199.18 226.8 214 241.62 214 265.8L214 290.2C214 314.38 199.18 329.2 175 329.2L153 329.2C128.82 329.2 114 314.38 114 290.2L114 265.8C114 241.62 128.82 226.8 153 226.8ZM162 254.5C151.46 254.5 145 260.96 145 271.5L145 284.5C145 295.04 151.46 301.5 162 301.5L166 301.5C176.54 301.5 183 295.04 183 284.5L183 271.5C183 260.96 176.54 254.5 166 254.5ZM228 228L293 228C314.08 228 327 240.92 327 262L327 264C327 285.08 314.08 298 293 298L259 298L259 328L228 328ZM259 253L259 273L286 273C292.2 273 296 269.2 296 263C296 256.8 292.2 253 286 253Z"/><path fill="#f0591a" d="M153 112.8L175 112.8C199.18 112.8 214 127.62 214 151.8L214 176.2C214 200.38 199.18 215.2 175 215.2L153 215.2C128.82 215.2 114 200.38 114 176.2L114 151.8C114 127.62 128.82 112.8 153 112.8ZM162 140.5C151.46 140.5 145 146.96 145 157.5L145 170.5C145 181.04 151.46 187.5 162 187.5L166 187.5C176.54 187.5 183 181.04 183 170.5L183 157.5C183 146.96 176.54 140.5 166 140.5Z"/></svg><div id="bar"><i></i></div><div id="say">Loading</div></div>
 <script src="index.js"></script>
 <script>
@@ -540,11 +551,12 @@ void main() {
     if (f?.without !== undefined) lacks.set(p, f.without);
     if (unused(v?.t) && unused(f?.t)) { stat.skipped++; alias.set(p, empty ||= blank(this)); return; }
     const k = v && f && key(v.t, f.t, m.x), got = k && find(k);
-    // Two materials with the same text share one: Godot sets everything again when it goes from one to the other.
-    if (got && (!got.used || v.t.includes('SceneData'))) { got.used = true; learn(this, got.p).used = true; stat.used++; alias.set(p, got.p); kept.set(got.p, got); return; }
-    // In a round nothing waits for a program that isn't ready yet, see later().
+    // In a round nothing waits for a program that isn't ready yet, see later(). One that is being built already counts too: waiting for it means
+    // waiting for all that were begun before it, 7.8 s for 24 of them on Windows.
     const how = window.turbo.playing && k && later?.(k, got);
     if (how) { stat.eased++; stat.late.push([Math.round(performance.now()), how.to === empty ? 'nothing' : 'plain', v.t.split('\n\n')[0].replace(/#define |#version 300 es/g, '').trim().replace(/\n/g, ' ')]); stand(this, p, how, v.t, f.t); return; }
+    // Two materials with the same text share one: Godot sets everything again when it goes from one to the other.
+    if (got && (!got.used || v.t.includes('SceneData'))) { got.used = true; learn(this, got.p).used = true; stat.used++; alias.set(p, got.p); kept.set(got.p, got); return; }
     stat.missed++;
     if (listed && k && !listed.has(k.join(''))) stat.strange++;
     if (window.turbo.playing) stat.late.push([Math.round(performance.now()), got ? 'again' : 'new', v?.t.split('\n\n')[0].replace(/#define |#version 300 es/g, '').trim().replace(/\n/g, ' ')]);
@@ -793,7 +805,7 @@ void main() {
   // turbo.look(), and until then only those for all steps are built, and what the menu needs at the step of the last visit. A number after that marks those that
   // most maps need, and the higher it is, the earlier they come. The first match waits for
   // those of nearly every map, and up to 18 s for the rest, 30 s in all. Where the list knows which programs a map is drawn with, those
-  // come first once the game names it with turbo.coming(), and a match waits up to 30 s for them. After them comes what players may bring to any map in
+  // come first once the game names it with turbo.coming(), and a match waits up to 75 s for them, but after 30 s only while more get done. After them comes what players may bring to any map in
   // its kind of light (people, guns, clothes, effects), and a match waits for that only in its first 12 s. Time in a fight doesn't count.
   // A program's seventh entry: the plain one that stands in for it (-1 nothing, null: it can't be left out), its kind of light (-2 any), and whether it travels (2 surely).
   // Step 3 marks the plain ones.
@@ -817,19 +829,29 @@ void main() {
     const rank = (p) => (menu.has(p) ? 1e7 : p[4] >= nearly ? 1e6 : p[3] === 3 ? p[6][1] === -2 || light.has(p[6][1]) ? 2e5 : 1e3 : need.has(p) ? 1e5 : p[6]?.[2] && (p[6][1] === -2 || light.has(p[6][1])) ? p[6][2] > 1 ? 6e4 : 5e3 : soon.has(p) ? 1e4 : 0) + (p[4] || 0);
     const by = (l, of) => l.splice(0, l.length, ...l.map((p) => [rank(of(p)), p]).sort((x, y) => y[0] - x[0]).map(([, p]) => p));
     const sort = () => { by(todo, (p) => p); by(built, (d) => d.it); by(drawing, (d) => d.it); by(away, (d) => d.it); };
-    const drawnWith = (map) => (maps?.[map]?.[stat.low ? 1 : 0] || []).map((i) => programs[i]);
+    // Godot asks for all four forms of a sky as soon as one is seen, and nothing can stand in for a sky, so a map with one of them gets all.
+    const skies = new Map(), skyOf = new Map();
+    for (const p of programs) if (src[p[1]].slice(0, 400).includes('#define SKY_CODE_USED')) {
+      const body = src[p[1]].replace(/^(?:#(?:version|define)[^\n]*\n|\s*\n)+/, '');
+      if (!skies.has(body)) skies.set(body, []);
+      skies.get(body).push(p); skyOf.set(p, skies.get(body));
+    }
+    const drawnWith = (map) => [...new Set((maps?.[map]?.[stat.low ? 1 : 0] || []).map((i) => programs[i]).flatMap((p) => skyOf.get(p) || [p]))];
     for (const p of programs) byKey.set(key(src[p[0]], src[p[1]], p[2]).join(''), p);
-    listed = byKey;
-    let asked = 0, heard = 0;  // when the first match began to wait, and when it last asked
+    listed = byKey; stat.skies = [...skies.values()].map((l) => l.length);
+    let asked = 0, began = 0, heard = 0, moved = 0;  // when a match began to wait (asked: without the time out of sight), when it last asked, and when the last program got done
     const all = () => [...doing, ...built, ...drawing, ...away].map((d) => d.it).concat(todo);
     stat.menu = () => !all().some((p) => menu.has(p));
     stat.has = (map) => { const of = new Set(drawnWith(map)); return !busy || of.size > 0 && !all().some((p) => of.has(p)); };
     stat.steady = () => {
-      heard = performance.now();
-      if (!asked || window.turbo.fighting) asked = heard;
+      const now = performance.now(), since = now - heard;
+      if (!asked || window.turbo.fighting) moved = began = asked = now;
+      else if (since > 1000) { asked += since; moved += since; }  // the page was out of sight, or stood still: hardly anything got built meanwhile
+      heard = now;
       const waited = heard - asked, left = Math.max(todo.length ? rank(todo[0]) : 0, ...[...doing, ...built, ...drawing, ...away].map((d) => rank(d.it)));
-      const over = need.size ? 30000 : 18000;
-      const done = !busy || soft && waited > 12000 && left < 1e6 || waited > 40000 || left === 0 && !todo.length || left < 1e6 && (need.size && left < (waited < 12000 ? 5e4 : 9e4) || waited > over);
+      // What is left when the wait ends comes all at once and stops the picture, up to 12 s for 101 programs on Windows. So it goes on for as long as it helps.
+      const over = need.size ? waited > 30000 && heard - moved > 8000 || waited > 75000 : waited > 18000;
+      const done = !busy || soft && heard - began > 12000 && left < 1e6 || waited > (need.size ? 90000 : 40000) || left === 0 && !todo.length || left < 1e6 && (need.size && left < (heard - began < 12000 ? 5e4 : 9e4) || over);
       return done;
     };
     // How much of what a match waits for is done, from 0 to 1, for the loading screen.
@@ -865,7 +887,7 @@ void main() {
     const fits = (s, its) => smooth(s) === now.smooth.size > 0 || !its.some((o) => smooth(o) !== smooth(s) && alike[o] === alike[s]);
     let busy = true, sent = null, many = 1;
     const waits = () => asked && !window.turbo.fighting && performance.now() - heard < 300;  // a match waits for steady()
-    const rests = () => window.turbo.playing && !waits();  // a round goes on, or its end
+    const rests = () => window.turbo.playing && !waits() && !document.hidden;  // a round goes on, or its end, and somebody sees it
     stat.look = (low) => {
       stat.low = low; menu = new Set();
       try { localStorage.setItem('turboslop.low', low ? 1 : 0); } catch {}
@@ -882,9 +904,9 @@ void main() {
         if (ext && !ask.call(gl, d.p, ext.COMPLETION_STATUS_KHR)) continue;
         doing.splice(i, 1); d.open = false;
         if (!ext) ask.call(gl, d.p, gl.LINK_STATUS);  // waits for it
-        built.push(d);
+        built.push(d); moved = performance.now();
       }
-      if (!rests()) for (const d of built.splice(0, 4)) {
+      if (!rests()) for (const d of built.splice(0, document.hidden ? 64 : 4)) {  // out of sight a page gets one turn a second, and nobody sees a stop
         learn(gl, d.p); d.ready = true;
         const seen = draw && d.it[5]?.[stat.low ? 1 : 0] || [], its = seen.flat(), job = (s) => ({ p: d.p, it: d.it, s: states[s] });
         const main = its.filter((s) => fits(s, its)), here = main.filter((s) => seen[0].includes(s));
@@ -894,13 +916,13 @@ void main() {
       }
       // As many at a time as the graphics card's side gets done in about a picture's time, so that the menu keeps moving.
       if (sent && gl.getSyncParameter(sent.sync, gl.SYNC_STATUS) === gl.SIGNALED) {
-        const took = performance.now() - sent.at;
+        const took = performance.now() - sent.at; moved = performance.now();
         stat.drawing += took; gl.deleteSync(sent.sync); sent = null;
-        many = took < 25 ? Math.min(16, many * 2) : took > 50 ? Math.max(1, many >> 1) : many;
+        many = document.hidden ? 1 : took < 25 ? Math.min(16, many * 2) : took > 50 ? Math.max(1, many >> 1) : many;
       }
       const next = drawing.length ? drawing : away.length ? away : todo.length || doing.length || built.length ? [] : rest;
       if (next.length && !sent && !rests()) {
-        const part = next.splice(0, waits() && !window.turbo.playing ? Math.max(8, many) : many);  // the menu and the flight have to keep moving, a loading screen hardly does
+        const part = next.splice(0, document.hidden ? 8 : waits() && !window.turbo.playing ? Math.max(8, many) : many);  // the menu and the flight have to keep moving, a loading screen hardly does
         draw(part.map((d) => [d.p, d.s, d.it[2]]));
         for (const d of part) if (d.last) stat.ready++;
         sent = { sync: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), at: performance.now() }; gl.flush();
@@ -908,7 +930,7 @@ void main() {
       // During a round only the next maps' programs are made, two at a time and only where a browser can do it beside the game. What is left
       // is made at its end, while the match waits. Until 0.13.42 only a Mac did either, and on Windows the picture stood still for up to 9 s in the
       // flight, with each program built when it was first asked for. Browsers often name fewer cores than there are, so that number decides nothing.
-      const live = rests(), most = live ? ext && !soft ? 2 : 0 : !ext ? 1 : soft ? 4 : waits() || menu.size ? 16 : 8;
+      const live = rests(), most = live ? ext && !soft ? 2 : 0 : !ext ? 1 : soft ? 4 : document.hidden || waits() || menu.size ? 16 : 8;
       // While a match waits, only what it waits for is begun, or the first round has to wait for the others too.
       while (todo.length && doing.length < most && !(waits() && rank(todo[0]) < 5e4) && !(live && rank(todo[0]) < 5e3)) {
         const p = todo.shift();
@@ -943,10 +965,40 @@ void main() {
     if (stat.map) stat.coming(stat.map);
   }
 })();
- }, playing: false, fighting: false, alone: !!window.TC_ARTIFACT, invite: (location.hash.match(/^#([A-Za-z]{8})$/)?.[1] || '').toUpperCase() };
+ }, playing: false, fighting: false, alone: !!window.TC_ARTIFACT, invite: '', invited() {}, forget() {
+  this.invite = ''; history.replaceState(null, '', location.pathname + location.search);
+}, keep(room) {
+  this.invite = room; history.replaceState(null, '', '#' + room);
+}, here() { return location.origin + location.pathname; } };
+// A link such as this.page/#ABCDEFGH leads into that room.
+const invite = () => { window.turbo.invite = (location.hash.match(/^#([A-Za-z]{8})$/)?.[1] || '').toUpperCase(); };
+invite(); addEventListener('hashchange', () => { invite(); window.turbo.invited(); });
 window.turboShaders = () => real('shaders.bin' + (window.TC_BUILD ? '?' + window.TC_BUILD : '')).then((r) => r.ok ? r.arrayBuffer() : null);
-setInterval(() => ['early', 'apps', 'note'].forEach((n) => document.getElementById(n).classList.toggle('off', window.turbo.playing || !!document.pointerLockElement)), 200);
-if (!/Android|iPhone|iPad|Mobile/.test(navigator.userAgent)) fetch('download/', { method: 'HEAD' }).then((r) => { document.getElementById('apps').hidden = !r.ok; }, () => {});
+{  // the key to the apps
+const app = document.getElementById('app'), key = document.getElementById('apps'), steps = document.getElementById('steps'), shut = () => { steps.hidden = true; };
+const ours = { Windows: ['turboslop.exe', ['Open turboslop.exe from your downloads.', 'If Windows says it protected your PC, press More info, then Run anyway. It says so because the game isn\u2019t signed.', 'If it asks about the firewall, allow access, so friends can connect.']],
+  Mac: ['turboslop-Mac.zip', ['Open the file from your downloads, and drag turboslop to your Applications folder.', 'Open it. Your Mac says it can\u2019t check it. Close that message.', 'Go to System Settings, Privacy & Security, scroll down, and press Open Anyway. You only do this once.']] };
+const agent = navigator.userAgent, phone = /Android|iPhone|iPad|Mobile/.test(agent) || /Macintosh/.test(agent) && navigator.maxTouchPoints > 1;  // an iPad says it's a Mac
+const kind = /Windows/.test(agent) ? 'Windows' : /Macintosh/.test(agent) ? 'Mac' : null, there = (file) => fetch('download/' + file, { method: 'HEAD' }).then((r) => r.ok, () => false);
+if (!phone) (async () => {
+  const [file, says] = ours[kind] || [];
+  if (file && await there(file)) {
+    key.href = 'download/' + file; key.download = ''; key.removeAttribute('target');
+    document.getElementById('which').textContent = 'Download for ' + kind;
+    steps.querySelector('b').textContent = kind === 'Mac' ? 'First start on a Mac' : 'First start on Windows';
+    steps.querySelector('ol').append(...says.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+    key.addEventListener('click', () => { steps.hidden = false; });
+    steps.querySelector('button').addEventListener('click', shut);
+    app.hidden = false;
+  } else app.hidden = !await there('');
+})();
+setInterval(() => {
+  const held = !!document.pointerLockElement, off = window.turbo.playing || held;
+  for (const n of ['early', 'note']) document.getElementById(n).classList.toggle('off', off);
+  app.classList.toggle('off', held || window.turbo.playing && !window.turbo.resting);
+  if (held) shut();
+}, 200);
+}
 addEventListener('beforeunload', (e) => { if (window.turbo.playing) e.preventDefault(); });
 
 window.turbo.warm();
